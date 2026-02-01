@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine 💘</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      font-family: 'Comic Sans MS', Arial, sans-serif;
+      background: pink;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* QUESTION SCREEN */
+    .question-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #b30059;
+      margin-bottom: 40px;
+      font-size: 36px;
+      text-shadow: 2px 2px white;
+    }
+
+    .buttons {
+      position: relative;
+      width: 320px;
+      height: 200px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      position: absolute;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+
+    #yes {
+      background: #ff4d88;
+      color: white;
+      left: 20px;
+      top: 80px;
+    }
+
+    #no {
+      background: #ffd6e8;
+      color: #b30059;
+      right: 20px;
+      top: 80px;
+    }
+
+    /* REEL SCREEN */
+    .reel-screen {
+      display: none;
+      height: 100vh;
+      width: 100vw;
+      justify-content: center;
+      align-items: center;
+      background: pink;
+    }
+
+    video {
+      height: 90vh;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      background: black;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- QUESTION -->
+  <div class="question-screen" id="questionScreen">
+    <h1>Will you be my Valentine? 💐</h1>
+
+    <div class="buttons">
+      <button id="yes">YES 😍</button>
+      <button id="no">NO 🙄</button>
+    </div>
+  </div>
+
+  <!-- REEL -->
+  <div class="reel-screen" id="reelScreen">
+    <video id="valentineVideo" controls autoplay>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support video.
+    </video>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const questionScreen = document.getElementById("questionScreen");
+    const reelScreen = document.getElementById("reelScreen");
+    const video = document.getElementById("valentineVideo");
+    const container = document.querySelector(".buttons");
+
+    function moveNoFast() {
+      const cRect = container.getBoundingClientRect();
+      const bRect = noBtn.getBoundingClientRect();
+
+      const maxX = cRect.width - bRect.width;
+      const maxY = cRect.height - bRect.height;
+
+      noBtn.style.transition = "none";
+      noBtn.style.left = Math.random() * maxX + "px";
+      noBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoFast);
+    noBtn.addEventListener("mousemove", moveNoFast);
+
+    yesBtn.addEventListener("click", () => {
+      questionScreen.style.display = "none";
+      reelScreen.style.display = "flex";
+      video.play();
+    });
+  </script>
+
+</body>
+</html>
